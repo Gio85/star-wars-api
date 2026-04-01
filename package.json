@@ -1,6 +1,11 @@
 {
   "name": "star-wars-api-monorepo",
   "private": true,
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.0.0",
   "scripts": {
     "dev": "pnpm --filter @starwars/api dev",
     "build": "pnpm --filter @starwars/types build && pnpm --filter @starwars/sdk build && pnpm --filter @starwars/api build",
