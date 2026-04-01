@@ -21,7 +21,7 @@ export class Film {
   @Column({ unique: true })
   title: string;
 
-  @Column({ name: 'episode_id' })
+  @Column({ name: 'episode_id', type: 'float' })
   episodeId: number;
 
   @Column({ name: 'opening_crawl', type: 'text' })
@@ -35,9 +35,6 @@ export class Film {
 
   @Column({ name: 'release_date' })
   releaseDate: string;
-
-  @Column({ name: 'swapi_url', unique: true, nullable: true })
-  swapiUrl: string;
 
   @ManyToMany(() => Character, { cascade: false })
   @JoinTable({ name: 'film_characters' })

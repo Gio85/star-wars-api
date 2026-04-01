@@ -43,7 +43,7 @@ export class Character {
   @Column({ default: 'unknown' })
   gender: string;
 
-  @Column({ name: 'homeworld_id', nullable: true })
+  @Column({ name: 'homeworld_id', nullable: true, type: 'int' })
   homeworldId: number | null;
 
   @ManyToOne(() => Planet, { nullable: true, eager: false })
@@ -61,9 +61,6 @@ export class Character {
   @ManyToMany(() => Vehicle, { cascade: false })
   @JoinTable({ name: 'character_vehicles' })
   vehicles: Vehicle[];
-
-  @Column({ name: 'swapi_url', unique: true, nullable: true })
-  swapiUrl: string;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

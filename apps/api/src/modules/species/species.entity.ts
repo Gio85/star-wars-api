@@ -38,11 +38,8 @@ export class Species {
   @Column({ default: 'unknown' })
   language: string;
 
-  @Column({ name: 'homeworld_id', nullable: true })
+  @Column({ name: 'homeworld_id', nullable: true, type: 'int' })
   homeworldId: number | null;
-
-  @Column({ name: 'swapi_url', unique: true, nullable: true })
-  swapiUrl: string;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

@@ -6,7 +6,8 @@
     "baseUrl": ".",
     "paths": {
       "@starwars/types": ["../../packages/types/src/index.ts"]
-    }
+    },
+    "strictPropertyInitialization": false
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]

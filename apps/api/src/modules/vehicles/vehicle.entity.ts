@@ -38,9 +38,6 @@ export class Vehicle {
   @Column({ name: 'vehicle_class', default: 'unknown' })
   vehicleClass: string;
 
-  @Column({ name: 'swapi_url', unique: true, nullable: true })
-  swapiUrl: string;
-
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
 

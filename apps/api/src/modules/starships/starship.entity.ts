@@ -44,9 +44,6 @@ export class Starship {
   @Column({ name: 'starship_class', default: 'unknown' })
   starshipClass: string;
 
-  @Column({ name: 'swapi_url', unique: true, nullable: true })
-  swapiUrl: string;
-
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
 
