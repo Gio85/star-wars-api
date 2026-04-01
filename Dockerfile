@@ -2,6 +2,7 @@ FROM node:20-alpine
 
 WORKDIR /app
 
+COPY tsconfig.base.json ./
 COPY packages/types ./packages/types
 COPY apps/api/package.json ./apps/api/package.json
 
