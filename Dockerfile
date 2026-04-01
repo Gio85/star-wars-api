@@ -14,6 +14,6 @@ COPY apps/api ./apps/api
 
 RUN npm run build --prefix apps/api
 
-EXPOSE 3000
+EXPOSE 8080
 
 CMD ["node", "/app/apps/api/dist/main"]
