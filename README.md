@@ -18,22 +18,21 @@
 ![npm](https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 
-A fully self-contained Star Wars REST API backed by PostgreSQL, paired with a TypeScript/JavaScript SDK that developers can drop into any project.
+A fully self-contained Star Wars REST API backed by PostgreSQL.
 
 🚀 **Live API**: https://starwarsapi.up.railway.app
 📖 **Swagger Docs**: https://starwarsapi.up.railway.app/api/docs
 
 ---
 
-## 🗂️ Monorepo Structure
+## 🗂️ Project Structure
 
 ```
 star-wars-api/
 ├── apps/
 │   └── api/              🚀 NestJS REST API
 └── packages/
-    ├── types/            📐 Shared TypeScript interfaces
-    └── sdk/              📦 Publishable npm SDK
+    └── types/            📐 Shared TypeScript interfaces
 ```
 
 ---
@@ -49,7 +48,6 @@ star-wars-api/
 - 🔍 **Cross-resource search** — query across all resources at once
 - 📄 **Pagination & filtering** on every endpoint
 - 📖 **Swagger docs** at `/api/docs`
-- 📦 **Zero-dependency SDK** — uses native `fetch`, no axios
 
 ---
 
@@ -202,75 +200,6 @@ All list endpoints support:
 
 ---
 
-## 📦 SDK
-
-The `star-wars-sdk` package is a zero-dependency TypeScript SDK for the API.
-
-### Installation
-
-```bash
-npm install star-wars-sdk
-```
-
-### Usage
-
-```ts
-import { SWClient } from 'star-wars-sdk';
-
-const client = new SWClient({ baseUrl: 'https://starwarsapi.up.railway.app' });
-
-// 👤 List characters with pagination
-const { data, meta } = await client.characters.list({ page: 1, limit: 10 });
-console.log(`Page ${meta.page} of ${meta.totalPages}`);
-
-// 🔎 Filter by name
-const results = await client.characters.list({ name: 'Luke' });
-
-// 🎬 Get a single film with full relations
-const film = await client.films.get(4);
-
-// 🪐 List planets filtered by climate
-const planets = await client.planets.list({ climate: 'arid' });
-
-// 🔍 Search across all resources
-const search = await client.search.query('Skywalker');
-
-// 🔍 Search within a specific resource
-const ships = await client.search.query('Falcon', 'starships');
-```
-
-### Error Handling
-
-```ts
-import { SWClient, SWNotFoundError, SWApiError, SWNetworkError } from 'star-wars-sdk';
-
-try {
-  const character = await client.characters.get(9999);
-} catch (err) {
-  if (err instanceof SWNotFoundError) {
-    console.log('Not found');
-  } else if (err instanceof SWNetworkError) {
-    console.log('Network issue:', err.message);
-  } else if (err instanceof SWApiError) {
-    console.log('API error:', err.statusCode, err.message);
-  }
-}
-```
-
-### Available Resources
-
-| Resource | `.list(params?)` filters | `.get(id)` |
-|----------|--------------------------|------------|
-| `client.characters` | `name`, `gender`, `homeworldId`, `speciesId` | ✅ with homeworld, species, starships, vehicles |
-| `client.films` | `title`, `director` | ✅ with full cast & relations |
-| `client.planets` | `name`, `climate`, `terrain` | ✅ |
-| `client.species` | `name`, `classification` | ✅ |
-| `client.starships` | `name`, `starshipClass`, `manufacturer` | ✅ |
-| `client.vehicles` | `name`, `vehicleClass`, `manufacturer` | ✅ |
-| `client.search` | `q`, `type?` | — |
-
----
-
 ## 🛠️ Development
 
 ```bash
@@ -298,7 +227,6 @@ npm run seed --prefix apps/api
 | Database | PostgreSQL |
 | Hosting | [Railway](https://railway.app) |
 | API Docs | [Swagger / OpenAPI](https://swagger.io) |
-| SDK Build | [tsup](https://tsup.egoist.dev) |
 | Package Manager | npm |
 | Language | TypeScript |
 

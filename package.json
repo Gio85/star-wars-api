@@ -7,9 +7,8 @@
   "scripts": {
     "dev": "npm run dev --prefix apps/api",
     "build:types": "npm run build --prefix packages/types",
-    "build:sdk": "npm run build --prefix packages/sdk",
     "build:api": "npm run build --prefix apps/api",
-    "build": "npm run build:types && npm run build:sdk && npm run build:api",
+    "build": "npm run build:types && npm run build:api",
     "seed": "npm run seed --prefix apps/api",
     "lint": "npm run lint --prefix apps/api"
   },
