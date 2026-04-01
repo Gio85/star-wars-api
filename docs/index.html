@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A free Star Wars REST API — characters, films, planets, species, starships and vehicles. Fully open, paginated and filterable." />
+  <meta name="keywords" content="star wars api, swapi, star wars rest api, star wars data, characters, films, planets" />
+  <title>Star Wars API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #FFE81F;
+      --dim-yellow: #c9b800;
+      --bg: #000000;
+      --card-bg: #0a0a0a;
+      --border: #2a2a2a;
+      --text: #cccccc;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Share Tech Mono', monospace;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* STARS BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, white, transparent),
+        radial-gradient(1px 1px at 30% 60%, white, transparent),
+        radial-gradient(1px 1px at 50% 10%, white, transparent),
+        radial-gradient(1px 1px at 70% 40%, white, transparent),
+        radial-gradient(1px 1px at 90% 80%, white, transparent),
+        radial-gradient(1px 1px at 20% 90%, white, transparent),
+        radial-gradient(1px 1px at 55% 75%, white, transparent),
+        radial-gradient(1px 1px at 80% 15%, white, transparent),
+        radial-gradient(1px 1px at 40% 50%, white, transparent),
+        radial-gradient(1px 1px at 65% 30%, white, transparent),
+        radial-gradient(1px 1px at 15% 45%, white, transparent),
+        radial-gradient(1px 1px at 85% 55%, white, transparent),
+        radial-gradient(1px 1px at 25% 70%, white, transparent),
+        radial-gradient(1px 1px at 95% 25%, white, transparent),
+        radial-gradient(1px 1px at 5%  85%, white, transparent),
+        radial-gradient(1px 1px at 45% 95%, white, transparent),
+        radial-gradient(1px 1px at 75% 65%, white, transparent),
+        radial-gradient(1px 1px at 35% 35%, white, transparent),
+        radial-gradient(1px 1px at 60% 55%, white, transparent),
+        radial-gradient(1px 1px at 88% 42%, white, transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 3rem;
+    }
+
+    .logo {
+      color: var(--yellow);
+      font-size: clamp(0.35rem, 1.1vw, 0.75rem);
+      line-height: 1.2;
+      white-space: pre;
+      display: inline-block;
+      text-shadow: 0 0 20px rgba(255, 232, 31, 0.5);
+      margin-bottom: 0.5rem;
+    }
+
+    .divider-yellow {
+      color: var(--yellow);
+      font-size: 0.5rem;
+      white-space: pre;
+      overflow: hidden;
+      display: block;
+      margin-bottom: 2rem;
+    }
+
+    .tagline {
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .tagline span {
+      color: var(--yellow);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      text-decoration: none;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: #000;
+      border: 2px solid var(--yellow);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--yellow);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+    }
+
+    .btn-secondary:hover {
+      background: var(--yellow);
+      color: #000;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 4rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      color: var(--yellow);
+      font-size: 1.4rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 10px rgba(255, 232, 31, 0.3);
+    }
+
+    h2::before {
+      content: '// ';
+      color: var(--dim-yellow);
+    }
+
+    /* STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--yellow);
+    }
+
+    .stat-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .stat-number { color: var(--yellow); font-size: 2rem; font-weight: bold; }
+    .stat-label { font-size: 0.8rem; color: var(--text); letter-spacing: 0.1em; }
+
+    /* ENDPOINTS TABLE */
+    .endpoints-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .endpoints-table th {
+      color: var(--yellow);
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--yellow);
+      letter-spacing: 0.1em;
+    }
+
+    .endpoints-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .endpoints-table tr:hover td {
+      background: var(--card-bg);
+    }
+
+    .method {
+      color: #4fc;
+      font-weight: bold;
+    }
+
+    .endpoint {
+      color: var(--yellow);
+    }
+
+    /* CODE BLOCKS */
+    .code-block {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--yellow);
+      padding: 1.5rem;
+      overflow-x: auto;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .code-block .comment { color: #555; }
+    .code-block .url { color: var(--yellow); }
+    .code-block .key { color: #4fc; }
+    .code-block .value { color: #f96; }
+    .code-block .bracket { color: var(--text); }
+
+    /* PARAMS TABLE */
+    .params-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .params-table th {
+      color: var(--yellow);
+      text-align: left;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .params-table td {
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .param-name { color: #4fc; }
+    .param-type { color: #f96; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    footer a { color: var(--dim-yellow); text-decoration: none; }
+    footer a:hover { color: var(--yellow); }
+
+    /* CRAWL ANIMATION (easter egg) */
+    .crawl-trigger {
+      color: var(--dim-yellow);
+      font-size: 0.75rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      letter-spacing: 0.1em;
+      margin-top: 1rem;
+      display: inline-block;
+    }
+    .crawl-trigger:hover { color: var(--yellow); }
+
+    @media (max-width: 600px) {
+      .logo { font-size: 0.28rem; }
+      .endpoints-table, .params-table { font-size: 0.75rem; }
+      .endpoints-table td, .endpoints-table th { padding: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <pre class="logo">███████╗████████╗ █████╗ ██████╗     ██╗    ██╗ █████╗ ██████╗ ███████╗     █████╗ ██████╗ ██╗
+██╔════╝╚══██╔══╝██╔══██╗██╔══██╗    ██║    ██║██╔══██╗██╔══██╗██╔════╝    ██╔══██╗██╔══██╗██║
+███████╗   ██║   ███████║██████╔╝    ██║ █╗ ██║███████║██████╔╝███████╗    ███████║██████╔╝██║
+╚════██║   ██║   ██╔══██║██╔══██╗    ██║███╗██║██╔══██║██╔══██╗╚════██║    ██╔══██║██╔═══╝ ██║
+███████║   ██║   ██║  ██║██║  ██║    ╚███╔███╔╝██║  ██║██║  ██║███████║    ██║  ██║██║     ██║
+╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝    ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝    ╚═╝  ╚═╝╚═╝     ╚═╝</pre>
+    <span class="divider-yellow">▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄</span>
+    <p class="tagline">A free &amp; open <span>Star Wars REST API</span> — characters, films, planets, species, starships &amp; vehicles.</p>
+    <div class="hero-buttons">
+      <a href="https://starwarsapi.up.railway.app/characters" class="btn btn-primary" target="_blank">[ EXPLORE API ]</a>
+      <a href="https://starwarsapi.up.railway.app/api/docs" class="btn btn-secondary" target="_blank">[ SWAGGER DOCS ]</a>
+    </div>
+  </div>
+
+  <!-- DATA COVERAGE -->
+  <section>
+    <div class="container">
+      <h2>Data Coverage</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🎬</div>
+          <div class="stat-number">11</div>
+          <div class="stat-label">FILMS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👤</div>
+          <div class="stat-number">101</div>
+          <div class="stat-label">CHARACTERS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🪐</div>
+          <div class="stat-number">62</div>
+          <div class="stat-label">PLANETS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🧬</div>
+          <div class="stat-number">40</div>
+          <div class="stat-label">SPECIES</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🚀</div>
+          <div class="stat-number">32</div>
+          <div class="stat-label">STARSHIPS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🚗</div>
+          <div class="stat-number">30</div>
+          <div class="stat-label">VEHICLES</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENDPOINTS -->
+  <section>
+    <div class="container">
+      <h2>Endpoints</h2>
+      <table class="endpoints-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="method">GET</td><td class="endpoint">/characters</td><td>List all characters</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/characters/:id</td><td>Get a character by ID</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/films</td><td>List all films</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/films/:id</td><td>Get a film with full cast &amp; relations</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/planets</td><td>List all planets</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/planets/:id</td><td>Get a planet by ID</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/species</td><td>List all species</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/species/:id</td><td>Get a species by ID</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/starships</td><td>List all starships</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/starships/:id</td><td>Get a starship by ID</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/vehicles</td><td>List all vehicles</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/vehicles/:id</td><td>Get a vehicle by ID</td></tr>
+          <tr><td class="method">GET</td><td class="endpoint">/search?q=</td><td>Search across all resources</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- QUERY PARAMS -->
+  <section>
+    <div class="container">
+      <h2>Query Parameters</h2>
+      <p style="margin-bottom:1.5rem;">All list endpoints support pagination and filtering:</p>
+      <table class="params-table">
+        <thead>
+          <tr>
+            <th>Param</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="param-name">page</td><td class="param-type">number</td><td>Page number (default: 1)</td></tr>
+          <tr><td class="param-name">limit</td><td class="param-type">number</td><td>Results per page (default: 10, max: 100)</td></tr>
+          <tr><td class="param-name">name</td><td class="param-type">string</td><td>Filter by name (case-insensitive)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EXAMPLES -->
+  <section>
+    <div class="container">
+      <h2>Examples</h2>
+
+      <div class="code-block">
+        <span class="comment"># Get all characters — page 2, 20 per page</span><br/>
+        <span class="url">GET https://starwarsapi.up.railway.app/characters?page=2&amp;limit=20</span>
+      </div>
+
+      <div class="code-block">
+        <span class="comment"># Filter planets by climate</span><br/>
+        <span class="url">GET https://starwarsapi.up.railway.app/planets?climate=arid</span>
+      </div>
+
+      <div class="code-block">
+        <span class="comment"># Search across all resources</span><br/>
+        <span class="url">GET https://starwarsapi.up.railway.app/search?q=Skywalker</span>
+      </div>
+
+      <div class="code-block">
+        <span class="comment"># Response format</span><br/>
+        <span class="bracket">{</span><br/>
+        &nbsp;&nbsp;<span class="key">"data"</span><span class="bracket">: [</span> <span class="comment">...</span> <span class="bracket">],</span><br/>
+        &nbsp;&nbsp;<span class="key">"meta"</span><span class="bracket">: {</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"total"</span><span class="bracket">:</span> <span class="value">101</span><span class="bracket">,</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"page"</span><span class="bracket">:</span> <span class="value">1</span><span class="bracket">,</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"limit"</span><span class="bracket">:</span> <span class="value">10</span><span class="bracket">,</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">"totalPages"</span><span class="bracket">:</span> <span class="value">11</span><br/>
+        &nbsp;&nbsp;<span class="bracket">}</span><br/>
+        <span class="bracket">}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>Built with ❤️ using <a href="https://nestjs.com" target="_blank">NestJS</a> · Hosted on <a href="https://railway.app" target="_blank">Railway</a> · Data on <a href="https://supabase.com" target="_blank">Supabase</a></p>
+      <p style="margin-top:0.5rem;"><a href="https://github.com/gio85/star-wars-api" target="_blank">[ VIEW ON GITHUB ]</a> &nbsp;·&nbsp; <a href="https://starwarsapi.up.railway.app/api/docs" target="_blank">[ SWAGGER DOCS ]</a></p>
+      <p style="margin-top:1rem; font-size:0.7rem;">May the Force be with you. Always.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
