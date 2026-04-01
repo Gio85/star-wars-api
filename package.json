@@ -2,22 +2,16 @@
   "name": "star-wars-api-monorepo",
   "private": true,
   "engines": {
-    "node": ">=20",
-    "pnpm": ">=9"
+    "node": ">=20"
   },
-  "packageManager": "pnpm@9.0.0",
   "scripts": {
-    "dev": "pnpm --filter @starwars/api dev",
-    "build": "pnpm --filter @starwars/types build && pnpm --filter @starwars/sdk build && pnpm --filter @starwars/api build",
-    "build:types": "pnpm --filter @starwars/types build",
-    "build:sdk": "pnpm --filter @starwars/sdk build",
-    "build:api": "pnpm --filter @starwars/api build",
-    "test": "pnpm -r test",
-    "lint": "pnpm -r lint",
-    "seed": "pnpm --filter @starwars/api seed"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": ["@nestjs/core", "esbuild"]
+    "dev": "npm run dev --prefix apps/api",
+    "build:types": "npm run build --prefix packages/types",
+    "build:sdk": "npm run build --prefix packages/sdk",
+    "build:api": "npm run build --prefix apps/api",
+    "build": "npm run build:types && npm run build:sdk && npm run build:api",
+    "seed": "npm run seed --prefix apps/api",
+    "lint": "npm run lint --prefix apps/api"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^7.0.0",

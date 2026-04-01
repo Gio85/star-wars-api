@@ -1,19 +1,17 @@
 FROM node:20-alpine
 
-RUN npm install -g pnpm
-
 WORKDIR /app
 
-COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
-COPY packages/types/package.json ./packages/types/
-COPY packages/sdk/package.json ./packages/sdk/
-COPY apps/api/package.json ./apps/api/
+COPY packages/types ./packages/types
+COPY apps/api/package.json ./apps/api/package.json
 
-RUN pnpm install --frozen-lockfile
+WORKDIR /app/apps/api
+RUN npm install
 
-COPY . .
+WORKDIR /app
+COPY apps/api ./apps/api
 
-RUN pnpm build:api
+RUN npm run build --prefix apps/api
 
 EXPOSE 3000
 
