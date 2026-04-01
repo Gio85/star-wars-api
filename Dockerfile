@@ -16,4 +16,4 @@ RUN npm run build --prefix apps/api
 
 EXPOSE 3000
 
-CMD ["node", "apps/api/dist/main"]
+CMD ["node", "/app/apps/api/dist/main"]
