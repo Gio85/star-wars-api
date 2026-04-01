@@ -2,6 +2,9 @@
 
 A fully self-contained Star Wars REST API backed by PostgreSQL, paired with a TypeScript/JavaScript SDK that developers can drop into any project.
 
+🚀 **Live API**: https://starwarsapi.up.railway.app
+📖 **Swagger Docs**: https://starwarsapi.up.railway.app/api/docs
+
 ---
 
 ## 🗂️ Monorepo Structure
@@ -32,18 +35,88 @@ star-wars-api/
 
 ---
 
-## 🚀 Getting Started
+## 🌐 API Examples
+
+### Pagination
+
+```bash
+# Page 1, 10 results per page (default)
+GET https://starwarsapi.up.railway.app/characters
+
+# Page 2, 20 results per page
+GET https://starwarsapi.up.railway.app/characters?page=2&limit=20
+
+# First 5 films
+GET https://starwarsapi.up.railway.app/films?page=1&limit=5
+```
+
+### Filtering
+
+```bash
+# Search characters by name
+GET https://starwarsapi.up.railway.app/characters?name=Luke
+
+# Filter planets by climate
+GET https://starwarsapi.up.railway.app/planets?climate=arid
+
+# Filter starships by class
+GET https://starwarsapi.up.railway.app/starships?starshipClass=Star+Destroyer
+
+# Combine filters with pagination
+GET https://starwarsapi.up.railway.app/characters?name=sky&page=1&limit=5
+```
+
+### Single Resource
+
+```bash
+# Get a character by ID
+GET https://starwarsapi.up.railway.app/characters/1
+
+# Get a film with full cast & relations
+GET https://starwarsapi.up.railway.app/films/4
+
+# Get a planet by ID
+GET https://starwarsapi.up.railway.app/planets/1
+```
+
+### Cross-resource Search
+
+```bash
+# Search across all resources
+GET https://starwarsapi.up.railway.app/search?q=Skywalker
+
+# Search within a specific resource
+GET https://starwarsapi.up.railway.app/search?q=Falcon&type=starships
+```
+
+### Response Format
+
+```json
+{
+  "data": [...],
+  "meta": {
+    "total": 101,
+    "page": 1,
+    "limit": 10,
+    "totalPages": 11
+  }
+}
+```
+
+---
+
+## 🚀 Getting Started (Local)
 
 ### Prerequisites
 
 - Node.js 20+
-- pnpm (`npm install -g pnpm`)
+- npm
 - A PostgreSQL database ([Supabase](https://supabase.com) free tier works great)
 
 ### 1. Install dependencies
 
 ```bash
-pnpm install
+npm install --prefix apps/api
 ```
 
 ### 2. Configure environment
@@ -67,13 +140,13 @@ NODE_ENV=development
 ### 3. Start the API
 
 ```bash
-pnpm dev
+npm run dev --prefix apps/api
 ```
 
 ### 4. Seed the database
 
 ```bash
-pnpm seed
+npm run seed --prefix apps/api
 ```
 
 The API is now live at **http://localhost:3000** 🎉
@@ -109,20 +182,6 @@ All list endpoints support:
 | `limit` | number | Results per page (default: 10, max: 100) |
 | `name` | string | Filter by name (case-insensitive) |
 
-### Response Format
-
-```json
-{
-  "data": [...],
-  "meta": {
-    "total": 101,
-    "page": 1,
-    "limit": 10,
-    "totalPages": 11
-  }
-}
-```
-
 ---
 
 ## 📦 SDK
@@ -133,8 +192,6 @@ The `star-wars-sdk` package is a zero-dependency TypeScript SDK for the API.
 
 ```bash
 npm install star-wars-sdk
-# or
-pnpm add star-wars-sdk
 ```
 
 ### Usage
@@ -142,10 +199,11 @@ pnpm add star-wars-sdk
 ```ts
 import { SWClient } from 'star-wars-sdk';
 
-const client = new SWClient({ baseUrl: 'https://your-api.com' });
+const client = new SWClient({ baseUrl: 'https://starwarsapi.up.railway.app' });
 
-// 👤 List characters
+// 👤 List characters with pagination
 const { data, meta } = await client.characters.list({ page: 1, limit: 10 });
+console.log(`Page ${meta.page} of ${meta.totalPages}`);
 
 // 🔎 Filter by name
 const results = await client.characters.list({ name: 'Luke' });
@@ -153,7 +211,7 @@ const results = await client.characters.list({ name: 'Luke' });
 // 🎬 Get a single film with full relations
 const film = await client.films.get(4);
 
-// 🪐 List planets
+// 🪐 List planets filtered by climate
 const planets = await client.planets.list({ climate: 'arid' });
 
 // 🔍 Search across all resources
@@ -199,24 +257,16 @@ try {
 
 ```bash
 # Start API in watch mode
-pnpm dev
+npm run dev --prefix apps/api
 
-# Build everything
-pnpm build
-
-# Build individual packages
-pnpm build:types
-pnpm build:sdk
-pnpm build:api
+# Build API
+npm run build:api
 
 # Run tests
-pnpm test
-
-# Lint
-pnpm lint
+npm run test --prefix apps/api
 
 # Re-seed the database
-pnpm seed
+npm run seed --prefix apps/api
 ```
 
 ---
@@ -228,9 +278,10 @@ pnpm seed
 | API Framework | [NestJS](https://nestjs.com) |
 | Database ORM | [TypeORM](https://typeorm.io) |
 | Database | PostgreSQL |
+| Hosting | [Railway](https://railway.app) |
 | API Docs | [Swagger / OpenAPI](https://swagger.io) |
 | SDK Build | [tsup](https://tsup.egoist.dev) |
-| Package Manager | [pnpm](https://pnpm.io) workspaces |
+| Package Manager | npm |
 | Language | TypeScript |
 
 ---
