@@ -13,15 +13,15 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![TypeORM](https://img.shields.io/badge/TypeORM-FE0803?style=for-the-badge&logo=typeorm&logoColor=white)
 ![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
-![Railway](https://img.shields.io/badge/Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
 ![npm](https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 
 A fully self-contained Star Wars REST API backed by PostgreSQL.
 
-🚀 **Live API**: https://starwarsapi.up.railway.app
-📖 **Swagger Docs**: https://starwarsapi.up.railway.app/api/docs
+🚀 **Live API**: https://star-wars-api-9o3y.onrender.com
+📖 **Swagger Docs**: https://star-wars-api-9o3y.onrender.com/api/docs
 
 ---
 
@@ -57,52 +57,52 @@ star-wars-api/
 
 ```bash
 # Page 1, 10 results per page (default)
-GET https://starwarsapi.up.railway.app/characters
+GET https://star-wars-api-9o3y.onrender.com/characters
 
 # Page 2, 20 results per page
-GET https://starwarsapi.up.railway.app/characters?page=2&limit=20
+GET https://star-wars-api-9o3y.onrender.com/characters?page=2&limit=20
 
 # First 5 films
-GET https://starwarsapi.up.railway.app/films?page=1&limit=5
+GET https://star-wars-api-9o3y.onrender.com/films?page=1&limit=5
 ```
 
 ### Filtering
 
 ```bash
 # Search characters by name
-GET https://starwarsapi.up.railway.app/characters?name=Luke
+GET https://star-wars-api-9o3y.onrender.com/characters?name=Luke
 
 # Filter planets by climate
-GET https://starwarsapi.up.railway.app/planets?climate=arid
+GET https://star-wars-api-9o3y.onrender.com/planets?climate=arid
 
 # Filter starships by class
-GET https://starwarsapi.up.railway.app/starships?starshipClass=Star+Destroyer
+GET https://star-wars-api-9o3y.onrender.com/starships?starshipClass=Star+Destroyer
 
 # Combine filters with pagination
-GET https://starwarsapi.up.railway.app/characters?name=sky&page=1&limit=5
+GET https://star-wars-api-9o3y.onrender.com/characters?name=sky&page=1&limit=5
 ```
 
 ### Single Resource
 
 ```bash
 # Get a character by ID
-GET https://starwarsapi.up.railway.app/characters/1
+GET https://star-wars-api-9o3y.onrender.com/characters/1
 
 # Get a film with full cast & relations
-GET https://starwarsapi.up.railway.app/films/4
+GET https://star-wars-api-9o3y.onrender.com/films/4
 
 # Get a planet by ID
-GET https://starwarsapi.up.railway.app/planets/1
+GET https://star-wars-api-9o3y.onrender.com/planets/1
 ```
 
 ### Cross-resource Search
 
 ```bash
 # Search across all resources
-GET https://starwarsapi.up.railway.app/search?q=Skywalker
+GET https://star-wars-api-9o3y.onrender.com/search?q=Skywalker
 
 # Search within a specific resource
-GET https://starwarsapi.up.railway.app/search?q=Falcon&type=starships
+GET https://star-wars-api-9o3y.onrender.com/search?q=Falcon&type=starships
 ```
 
 ### Response Format
@@ -225,7 +225,7 @@ npm run seed --prefix apps/api
 | API Framework | [NestJS](https://nestjs.com) |
 | Database ORM | [TypeORM](https://typeorm.io) |
 | Database | PostgreSQL |
-| Hosting | [Railway](https://railway.app) |
+| Hosting | [Render](https://render.com) |
 | API Docs | [Swagger / OpenAPI](https://swagger.io) |
 | Package Manager | npm |
 | Language | TypeScript |
